@@ -650,7 +650,7 @@
       <div class="divider"></div>
       <p class="tagline">A little mischief in his smile, a thousand melodies in his soul, a place for everyone at his table and a heart that always found room for one more.</p>
       <div class="cta-row">
-        <button class="banner-cta primary" onclick="showTab('rsvp', true)">RSVP to the Tribute</button>
+        <button class="banner-cta primary" onclick="showTab('tribute', true)">RSVP to the Tribute</button>
         <button class="banner-cta" onclick="showTab('memories', true)">Share a Memory</button>
       </div>
     </div>
@@ -668,7 +668,7 @@
 <nav class="tabs-wrap" aria-label="Sections">
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" data-tab="about" aria-selected="true">About<span class="tab-long"> Sukeerth</span></button>
-    <button class="tab" role="tab" data-tab="rsvp" aria-selected="false">Tribute</button>
+    <button class="tab" role="tab" data-tab="tribute" aria-selected="false">Tribute</button>
     <button class="tab" role="tab" data-tab="memories" aria-selected="false">Memories</button>
     <button class="tab" role="tab" data-tab="gallery" aria-selected="false">Gallery</button>
     <button class="tab" role="tab" data-tab="music" aria-selected="false">Music</button>
@@ -759,8 +759,8 @@
     <div class="gallery" id="galleryGrid"></div>
   </section>
 
-  <!-- =================== RSVP =================== -->
-  <section class="panel" id="rsvp" role="tabpanel">
+  <!-- =================== TRIBUTE =================== -->
+  <section class="panel" id="tribute" role="tabpanel">
     <div class="section-head">
       <h2>To the Nicest Guy</h2>
       <p>A tribute to the man, the music and the memories</p>
@@ -1203,7 +1203,8 @@ tabs.forEach(t => t.addEventListener("click", () => {
   if (scrolledPast) window.scrollTo({ top: barTop, behavior: "smooth" });
   t.scrollIntoView({ block: "nearest", inline: "center" });
 }));
-const initial = location.hash.slice(1);
+let initial = location.hash.slice(1);
+if (initial === "rsvp") initial = "tribute";
 if (document.getElementById(initial)?.classList.contains("panel")) showTab(initial, false);
 
 /* ==========================================================================
