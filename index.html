@@ -1389,7 +1389,7 @@ function closeRsvp() {
     <h3>Thank you for the love!</h3>
     <p class="rsvp-sub">Unfortunately, we've reached the limit for the evening and are no longer able to take RSVPs.</p>`;
 }
-rsvpIsFull().then(full => { if (full) closeRsvp(); });
+closeRsvp();
   
 document.getElementById("rsvpForm").addEventListener("submit", async (e) => {
   e.preventDefault();
